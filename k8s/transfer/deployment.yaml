@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transfer-deployment
+  labels:
+    app: transfer
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: transfer
+  template:
+    metadata:
+      labels:
+        app: transfer
+    spec:
+      containers:
+        - name: transfer
+          image: rezaik/transfer-app:0.1
+          ports:
+            - containerPort: 8092
+          envFrom:
+            - configMapRef:
+                name: transfer-config
+            - secretRef:
+                name: transfer-secrets
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"

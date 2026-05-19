@@ -1,0 +1,83 @@
+account.details.sync
+
+{
+  "accountDetailsId": 1,
+  "accountNumber": 100000000001,
+  "cardNumber": 1111222233334444,
+  "phoneNumber": 79001112233,
+  "balance": 10000.00
+}
+
+{
+  "accountDetailsId": 2,
+  "accountNumber": 100000000002,
+  "cardNumber": 5555666677778888,
+  "phoneNumber": 79006665544,
+  "balance": 5000.00
+}
+
+{
+  "accountDetailsId": 3,
+  "accountNumber": 100000000003,
+  "cardNumber": 9999888877776666,
+  "phoneNumber": 79009998877,
+  "balance": 3000.00
+}
+
+transfer.account.in
+
+{
+  "accountNumber": 100000000002,
+  "amount": 2000.00,
+  "purpose": "Перевод между счетами",
+  "accountDetailsId": 1
+}
+
+transfer.card.in
+
+{
+  "cardNumber": 5555666677778888,
+  "amount": 1500.00,
+  "purpose": "Оплата услуг",
+  "accountDetailsId": 1
+}
+
+transfer.phone.in
+
+{
+  "phoneNumber": 79006665544,
+  "amount": 500.00,
+  "purpose": "Пополнение",
+  "accountDetailsId": 1
+}
+
+transfer.antifraud.result
+
+{
+  "id": 1,
+  "transferType": "ACCOUNT_TRANSFER",
+  "approved": true,
+  "isSuspicious": false,
+  "isBlocked": false,
+  "reason": ""
+}
+
+{
+  "id": 1,
+  "transferType": "CARD_TRANSFER",
+  "approved": true,
+  "isSuspicious": false,
+  "isBlocked": false,
+  "reason": ""
+}
+
+{
+  "id": 1,
+  "transferType": "PHONE_TRANSFER",
+  "approved": true,
+  "isSuspicious": false,
+  "isBlocked": false,
+  "reason": ""
+}
+
+
